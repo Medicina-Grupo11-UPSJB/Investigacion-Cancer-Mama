@@ -18,38 +18,55 @@
 
 ## Objetivo del artículo
 
-Analizar los factores pronósticos asociados con la supervivencia y la recurrencia del cáncer de mama, considerando las diferentes modalidades de tratamiento.
+Identificar los factores clínicos y moleculares asociados con la supervivencia y la recurrencia del cáncer de mama, considerando las modalidades de tratamiento.
 
 ## Metodología del artículo
 
-El estudio incluyó a 956 pacientes diagnosticadas con cáncer de mama invasivo. Los investigadores utilizaron modelos de regresión de Cox para evaluar la asociación entre las características clínicas y moleculares y los resultados de supervivencia y recurrencia.
+El estudio incluyó a 956 mujeres con cáncer de mama invasivo. Los investigadores utilizaron modelos de regresión de Cox para evaluar los factores pronósticos según los tratamientos recibidos.
 
 ## Principales hallazgos
 
-Los autores identificaron asociaciones entre diferentes factores pronósticos y los resultados clínicos. Entre estos factores se encuentran la edad, el tamaño del tumor, el grado tumoral, el compromiso de los ganglios linfáticos y determinados receptores.
+La edad, el tamaño tumoral, el grado tumoral, el compromiso ganglionar y el receptor de estrógeno fueron factores relevantes para determinados desenlaces clínicos.
 
-## Relación con nuestro proyecto
+Los resultados variaron según el tratamiento recibido y el desenlace evaluado.
 
-El artículo proporciona un fundamento científico para el análisis estadístico de las características clínicas de los pacientes con cáncer de mama.
+## Relación con nuestra investigación
 
-Las variables de interés previstas para nuestro proyecto son:
+En nuestra investigación se analizaron 755 pacientes con cáncer de mama mediante procedimientos estadísticos descriptivos y regresión logística.
+
+Las variables independientes seleccionadas para el modelo fueron:
 
 - Edad.
-- Tamaño del tumor.
-- Estadio clínico.
-- Grado tumoral.
+- Tamaño tumoral.
 - Ganglios linfáticos positivos.
-- Receptores hormonales.
-- Supervivencia en meses.
-- Estado vital.
+- Receptor de estrógeno.
+- Receptor de progesterona.
 
-La selección definitiva de las variables dependerá de la revisión de la base de datos s05_pac_cancer_mama.csv.
+La variable dependiente fue el estado vital, clasificado en vivo y fallecido.
 
-## Importancia de la evidencia científica
+## Comparación con nuestros resultados
 
-El artículo permitirá orientar la interpretación y discusión de los resultados obtenidos mediante el análisis estadístico en RStudio.
+En nuestro análisis multivariado se obtuvieron los siguientes resultados:
 
-Los resultados del artículo científico se diferenciarán de los resultados obtenidos en nuestra propia investigación.
+| Variable | OR ajustado | Valor p |
+|---|---:|---:|
+| Edad | 1,02 | 0,040 |
+| Tamaño tumoral | 1,01 | 0,064 |
+| Ganglios positivos | 1,07 | <0,001 |
+| Receptor de estrógeno positivo | 0,41 | 0,014 |
+| Receptor de progesterona positivo | 0,38 | <0,001 |
+
+Nuestros resultados coinciden parcialmente con la evidencia científica respecto a la importancia de la edad, el compromiso ganglionar y el receptor de estrógeno.
+
+El tamaño tumoral no presentó significancia estadística en nuestro modelo ajustado.
+
+## Importancia y limitaciones
+
+El artículo permitió fundamentar la selección de las variables clínicas y orientar la discusión de los resultados obtenidos mediante RStudio.
+
+El artículo original utilizó regresión de Cox, mientras que nuestra investigación empleó regresión logística binaria. Por ello, sus estimaciones no son directamente comparables.
+
+Nuestra investigación evaluó el estado vital registrado y no permite establecer relaciones causales.
 
 ## Referencia bibliográfica
 
