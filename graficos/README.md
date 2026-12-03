@@ -1,15 +1,44 @@
-# Gráficos estadísticos
+# Gráficos estadísticos de cáncer de mama
 
-Esta carpeta servirá para almacenar los gráficos elaborados en RStudio durante el desarrollo de cada investigación médica.
+Esta carpeta está destinada a almacenar los gráficos elaborados mediante RStudio durante el desarrollo de la investigación sobre cáncer de mama.
 
-## Contenido
+## Tema de investigación
 
-- Gráficos de barras.
+Análisis estadístico de las características clínicas y su relación con el estado vital en pacientes con cáncer de mama.
+
+## Base de datos
+
+- Archivo: s05_pac_cancer_mama.csv.
+- Ubicación: data/s05_pac_cancer_mama.csv.
+
+## Gráficos previstos
+
 - Histogramas.
-- Diagramas de cajas.
-- Gráficos de distribución de datos.
-- Representación visual de los resultados.
+- Gráficos de barras.
+- Diagramas de caja.
+- Diagramas de dispersión, cuando corresponda.
 
-## Indicaciones
+## Variables de interés
 
-Cada integrante deberá incorporar los gráficos correspondientes a su investigación, incluyendo su título y una breve interpretación de los resultados obtenidos.
+- Edad.
+- Tamaño tumoral.
+- Grado tumoral.
+- Estadio clínico.
+- Ganglios linfáticos positivos.
+- Receptores hormonales.
+- Estado vital.
+
+## Objetivo
+
+Representar visualmente las características clínicas de los pacientes con cáncer de mama y facilitar la interpretación de los resultados estadísticos.
+
+## Herramientas utilizadas
+
+- R.
+- RStudio.
+- Quarto.
+- GitHub.
+
+## Estado
+
+Pendiente de elaboración de los gráficos estadísticos en RStudio.
