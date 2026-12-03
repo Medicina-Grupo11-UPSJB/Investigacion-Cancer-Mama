@@ -1,19 +1,52 @@
-# Documentos de investigación
+# Documentos de investigación sobre cáncer de mama
 
-Esta carpeta servirá para almacenar los documentos académicos y científicos elaborados durante el desarrollo de cada investigación médica.
+Esta carpeta contiene los documentos académicos y científicos correspondientes al desarrollo de la investigación sobre cáncer de mama.
+
+## Título de la investigación
+
+Análisis estadístico de las características clínicas y su relación con el estado vital en pacientes con cáncer de mama.
+
+## Base de datos
+
+- Archivo: s05_pac_cancer_mama.csv.
+- Ubicación: data/s05_pac_cancer_mama.csv.
 
 ## Contenido
 
 - Protocolo de investigación.
 - Planteamiento del problema.
-- Objetivos de la investigación.
+- Justificación.
+- Objetivo general.
+- Objetivos específicos.
+- Marco teórico.
 - Metodología.
+- Artículo científico de referencia de PubMed.
+- Video educativo sobre cáncer de mama.
 - Informe de análisis estadístico.
 - Interpretación de los resultados.
+- Discusión.
 - Conclusiones.
-- Referencias bibliográficas de PubMed.
+- Referencias bibliográficas.
 - Informe final de investigación.
 
-## Indicaciones
+## Herramientas utilizadas
 
-Cada integrante deberá incorporar los documentos correspondientes a su investigación, utilizando información científica confiable y registrando las referencias bibliográficas consultadas.
+- GitHub.
+- RStudio.
+- Quarto.
+- Microsoft Word.
+- PubMed.
+
+## Consideraciones académicas
+
+Se utilizará información científica confiable, respetando la autoría de los documentos y registrando las referencias bibliográficas consultadas.
+
+## Estado de la investigación
+
+- Base de datos: incorporada.
+- Código original de referencia: incorporado.
+- Artículo científico: pendiente de trasladar.
+- Video educativo: pendiente de trasladar.
+- Protocolo de investigación: pendiente.
+- Análisis estadístico: pendiente.
+- Informe final: pendiente.
