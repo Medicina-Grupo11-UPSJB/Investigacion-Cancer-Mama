@@ -1,0 +1,436 @@
+---
+title: "Análisis estadístico de pacientes con cáncer de mama"
+author: "Cano Sulca Pamela Vianne"
+lang: es
+format:
+  html:
+    theme: flatly
+    toc: true
+    embed-resources: true
+editor: visual
+---
+
+## **1. Introducción**
+
+El cáncer de mama es una enfermedad caracterizada por el crecimiento anormal y descontrolado de las células del tejido mamario, que pueden extenderse hacia los ganglios linfáticos y otros órganos. Su evolución depende de diferentes características clínicas y biológicas, como la edad, el tamaño tumoral, el compromiso ganglionar y la presencia de receptores hormonales.
+
+La identificación de estas características es importante para comprender el pronóstico de los pacientes y orientar las decisiones terapéuticas. Los receptores de estrógeno y progesterona, por ejemplo, permiten caracterizar biológicamente el tumor y orientar determinadas alternativas de tratamiento.
+
+En la presente investigación se analizaron los datos de 755 pacientes con cáncer de mama mediante RStudio, con la finalidad de describir sus características clínicas y evaluar su asociación con el estado vital.
+
+## **2. Evidencia científica**
+
+Nguyen y colaboradores (2020) realizaron un estudio en 956 pacientes con cáncer de mama invasivo, con la finalidad de identificar factores pronósticos relacionados con la supervivencia y la recurrencia de la enfermedad.
+
+Los investigadores identificaron la importancia de características como la edad, el tamaño tumoral, el compromiso ganglionar y el estado de los receptores de estrógeno, considerando también los tratamientos recibidos.
+
+Este artículo constituye el fundamento científico de nuestra investigación, debido a que varias de las características estudiadas también se encuentran disponibles en nuestra base de datos.
+
+**Artículo científico:** Association of Independent Prognostic Factors and Treatment Modality With Survival and Recurrence Outcomes in Breast Cancer.
+
+**Revista:** JAMA Network Open.
+
+**Año de publicación:** 2020.
+
+**Fuente:** [https://pubmed.ncbi.nlm.nih.gov/32644137/](https://pubmed.ncbi.nlm.nih.gov/32644137/?utm_source=chatgpt.com)
+
+## **3. Video educativo**
+
+El video educativo del Hospital Clínic de Barcelona explica los principales tipos de cáncer de mama y sus características biológicas. Este recurso permite comprender que el cáncer de mama no presenta las mismas características en todos los pacientes.
+
+Su contenido complementa nuestra investigación, especialmente en el estudio de los receptores hormonales y las diferencias biológicas de los tumores.
+
+**Título:** ¿Cuáles son los tres tipos principales de cáncer de mama?
+
+**Institución:** Hospital Clínic de Barcelona – PortalCLÍNIC.
+
+**Enlace:** [https://www.youtube.com/watch?v=fBEGN60zsvQ](https://www.youtube.com/watch?v=fBEGN60zsvQ&utm_source=chatgpt.com)
+
+## **4. Planteamiento del problema**
+
+Los pacientes con cáncer de mama pueden presentar diferentes características clínicas y tumorales que se relacionan con la evolución de la enfermedad. Por ello, resulta importante analizar la edad, el tamaño tumoral, el compromiso ganglionar y los receptores hormonales en relación con el estado vital.
+
+**Pregunta de investigación:**
+
+¿Qué características clínicas y tumorales se encuentran asociadas con el estado vital de los pacientes con cáncer de mama incluidos en la base de datos estudiada?
+
+## **5. Justificación**
+
+El estudio del cáncer de mama es importante en el campo de la medicina debido a las diferencias que presentan los pacientes en las características del tumor y la evolución de la enfermedad.
+
+La presente investigación permite identificar características clínicas asociadas con el fallecimiento, contribuyendo a la comprensión de los factores pronósticos del cáncer de mama.
+
+Asimismo, permite aplicar los conocimientos adquiridos durante el curso de Sistematización y Métodos Estadísticos mediante el uso de RStudio, Quarto y GitHub, relacionando el análisis de datos con la evidencia científica.
+
+## **6. Objetivo general**
+
+Analizar las características clínicas y tumorales y su asociación con el estado vital de los pacientes con cáncer de mama mediante procedimientos estadísticos descriptivos e inferenciales.
+
+## **7. Objetivos específicos**
+
+- Describir las características clínicas y tumorales de los pacientes con cáncer de mama.
+
+- Comparar el estado vital según el estadio y tamaño tumoral.
+
+- Analizar la asociación de la edad, el tamaño tumoral, los ganglios positivos y los receptores hormonales con el fallecimiento.
+
+- Identificar las variables asociadas significativamente con el fallecimiento mediante un modelo de regresión logística multivariada.
+
+- Relacionar los resultados obtenidos con la evidencia científica seleccionada.
+
+## **8. Metodología**
+
+La investigación corresponde a un estudio de enfoque cuantitativo, observacional, descriptivo y analítico, realizado mediante el análisis secundario de la base de datos `s05_pac_cancer_mama.csv`, que contiene 755 pacientes y 19 variables demográficas, clínicas y patológicas.
+
+**Variable dependiente:**
+
+Estado vital del paciente, clasificado en vivo y fallecido.
+
+**Variables independientes del modelo estadístico:**
+
+- Edad.
+
+- Tamaño tumoral.
+
+- Número de ganglios linfáticos positivos.
+
+- Receptor de estrógeno.
+
+- Receptor de progesterona.
+
+Se realizó un análisis descriptivo mediante tablas, gráficos de barras, histogramas y diagramas de cajas. Posteriormente, se aplicó la regresión logística univariada y multivariada, utilizando el método Backward para la selección del modelo.
+
+Los resultados se expresaron mediante Odds Ratio (OR), intervalos de confianza del 95 % y valores p, considerando un nivel de significancia de 0,05.
+
+Se utilizaron RStudio, Quarto y GitHub para el desarrollo y documentación reproducible de la investigación.
+
+El análisis evaluó el estado vital registrado, sin considerar el tiempo de seguimiento como parte del modelo. Por tanto, no corresponde a un análisis formal de supervivencia ni permite establecer causalidad.
+
+## **9. Carga de paquetes**
+
+Los paquetes de R permiten realizar diferentes procedimientos estadísticos, como importar la información, transformar las variables y elaborar gráficos que faciliten la interpretación de los datos.
+
+```{r}
+library(tidyverse)
+library(rio)
+library(here)
+library(gridExtra)
+library(GGally)
+library(forcats)
+```
+
+Interpretación
+
+Se cargaron los paquetes necesarios para el procesamiento y la visualización de los datos.
+
+## **10. Importación de la base de datos**
+
+Mediante la función `import()` del paquete `rio`, incorporamos la base de datos de pacientes con cáncer de mama al entorno de trabajo de RStudio.
+
+```{r}
+data_mama_0 <- import(here("data", "s05_pac_cancer_mama.csv"))
+```
+
+## **11. Estructura de los datos**
+
+La función `str()` permite conocer la estructura de la base de datos, los nombres de las variables y los tipos de datos que contiene cada una.
+
+```{r}
+str(data_mama_0)
+```
+
+**Interpretación:**
+
+La base de datos contiene 755 registros y 19 variables demográficas, clínicas y patológicas. Se identificaron variables cuantitativas, como la edad, el tamaño tumoral y la hemoglobina, y variables categóricas, como el estadio tumoral, los receptores hormonales y el estado vital.
+
+## **12. Conversión de variables categóricas**
+
+Las variables categóricas fueron importadas como caracteres. Mediante la función `mutate_if()` se convertirán en factores para facilitar su procesamiento y análisis estadístico.
+
+```{r}
+data_mama <- data_mama_0 |>
+  mutate_if(is.character, as.factor)
+
+str(data_mama)
+```
+
+**Interpretación:**
+
+Las variables categóricas fueron convertidas correctamente en factores, mientras que las variables numéricas conservaron su estructura original. El estado vital presenta dos categorías: vivo y fallecido.
+
+### **13. Visualización de datos categóricos**
+
+#### **Distribución según el estadio tumoral**
+
+El estadio tumoral T permite clasificar el tumor según su tamaño y extensión local. Mediante un gráfico de barras se representará la frecuencia de cada categoría, permitiendo identificar el estadio tumoral predominante en los pacientes estudiados.
+
+```{r}
+data_mama |>
+  ggplot(aes(x = Estadio_T)) +
+  geom_bar() +
+  labs(y = "Frecuencia", x = "Estadio tumoral T")
+```
+
+**Interpretación:**
+
+El gráfico muestra que los estadios tumorales T1 y T2 presentan las mayores frecuencias en los pacientes con cáncer de mama estudiados, mientras que los estadios T3 y T4 son menos frecuentes. Esto indica un predominio de tumores con menor extensión local dentro de la población analizada.
+
+## **14. Visualización de datos numéricos**
+
+### **Histograma del tamaño tumoral**
+
+El tamaño tumoral es una característica clínica importante en el estudio del cáncer de mama. Mediante el histograma se observará su distribución y se identificarán los intervalos de tamaño más frecuentes en los pacientes estudiados.
+
+```{r}
+data_mama |>
+  ggplot(aes(x = Tam_tumor)) +
+  geom_histogram(bins = 10) +
+  labs(y = "Frecuencia", x = "Tamaño tumoral")
+```
+
+**Interpretación:**
+
+El histograma muestra que la mayoría de los pacientes presentan tamaños tumorales inferiores a 50. La distribución presenta una asimetría hacia la derecha, debido a que existe un menor número de pacientes con tumores de mayor tamaño.
+
+## **15. Comparación de variables categóricas**
+
+### **Estadio tumoral según el estado vital**
+
+Mediante un gráfico de barras agrupadas se comparará el estado vital de los pacientes según el estadio tumoral T. Esto permitirá observar la distribución de pacientes vivos y fallecidos en cada categoría tumoral.
+
+```{r}
+data_mama |>
+  ggplot(aes(x = Estadio_T, fill = Estado_des)) +
+  geom_bar(position = "dodge") +
+  labs(y = "Frecuencia",
+       x = "Estadio T",
+       fill = "Desenlace")
+```
+
+**Interpretación:**
+
+El gráfico muestra que los pacientes vivos predominan en los cuatro estadios tumorales. Los estadios T1 y T2 concentran la mayor cantidad de pacientes, mientras que en el estadio T4 se observa una menor diferencia entre vivos y fallecidos. Estos resultados resaltan la importancia del estadio tumoral en el estudio del estado vital de los pacientes con cáncer de mama.
+
+Sin embargo, es necesario comparar las proporciones de fallecidos en cada estadio para evaluar adecuadamente estas diferencias.
+
+## **16. Comparación de proporciones según el estadio tumoral**
+
+Para comparar adecuadamente el estado vital de los pacientes, se calcularán las proporciones de vivos y fallecidos dentro de cada estadio tumoral. Esto permitirá evaluar las diferencias entre los estadios sin depender únicamente del número total de pacientes de cada grupo.
+
+```{r}
+addmargins(prop.table(
+  table(data_mama$Estado_des, data_mama$Estadio_T),
+  margin = 2), 1)
+```
+
+**Interpretación:**
+
+La proporción de pacientes fallecidos fue del 10,8 % en el estadio T1, 20,6 % en T2, 20,4 % en T3 y 44 % en T4. Se observa que el estadio T4 presenta la mayor proporción de fallecidos, mientras que T1 presenta la menor. Estos resultados sugieren una relación entre la extensión tumoral y el estado vital, que deberá evaluarse mediante el análisis inferencial.
+
+## **17. Comparación del tamaño tumoral según el estado vital**
+
+El diagrama de cajas y bigotes permite comparar la distribución del tamaño tumoral entre los pacientes vivos y fallecidos, identificando diferencias en la mediana, la dispersión y los valores atípicos.
+
+```{r}
+data_mama |>
+  ggplot(aes(y = Tam_tumor, x = Estado_des)) +
+  geom_boxplot() +
+  labs(y = "Tamaño tumoral", x = "Estado vital")
+```
+
+**Interpretación:**
+
+El diagrama de cajas muestra la presencia de valores atípicos correspondientes a tumores de gran tamaño, tanto en pacientes vivos como fallecidos. Esto evidencia la variabilidad del tamaño tumoral en ambos grupos.
+
+Envíame también la parte inferior del gráfico, donde aparecen las cajas y las medianas, para completar la interpretación y determinar qué grupo presenta un mayor tamaño tumoral.
+
+## **18. Identificación de valores faltantes**
+
+Antes de elaborar la tabla de características clínicas, es importante identificar si existen datos faltantes. Esto permitirá conocer la disponibilidad de información y seleccionar adecuadamente las variables para el análisis estadístico.
+
+```{r}
+colSums(is.na(data_mama))
+```
+
+**Interpretación:**
+
+Se identificaron 89 valores faltantes en la variable de expresión de Ki-67, correspondientes al 11,8 % de los 755 pacientes. Las principales variables clínicas visibles, como el tamaño tumoral, los receptores hormonales, el compromiso ganglionar y el estado vital, no presentan datos faltantes, lo que facilita su análisis estadístico.
+
+## **19. Tabla 1. Características clínicas según el estado vital**
+
+La Tabla 1 permitirá resumir las principales características clínicas y tumorales de los pacientes con cáncer de mama, comparando los grupos de vivos y fallecidos.
+
+```{r}
+library(gtsummary)
+```
+
+```{r}
+tabla_1 <- data_mama |>
+  select(Edad, Tam_tumor, Estadio_T, Estadio_N,
+         Recep_estrogeno, Recep_progesterona,
+         Ganglio_regional_pos, Estado_des) |>
+  tbl_summary(by = Estado_des) |>
+  add_overall()
+
+tabla_1
+```
+
+**Interpretación:**
+
+De los 755 pacientes con cáncer de mama, 623 (82,5 %) se encontraban vivos y 132 (17,5 %) habían fallecido. Los pacientes fallecidos presentaron una mediana de edad de 57 años, frente a 54 años en los pacientes vivos. Asimismo, la mediana del tamaño tumoral fue mayor en los fallecidos (29) que en los vivos (23). Estas diferencias descriptivas sugieren que la edad y el tamaño tumoral podrían estar relacionados con el estado vital.
+
+## **20. Regresión logística binaria**
+
+La regresión logística permitirá evaluar la asociación entre las características clínicas de los pacientes con cáncer de mama y el fallecimiento. Se seleccionarán variables relevantes para nuestra investigación y el artículo científico.
+
+### **20.1. Preparación de las variables**
+
+Establecemos la categoría «Vivo» como referencia para analizar el fallecimiento.
+
+```{r}
+datos_modelo <- data_mama |>
+  select(Estado_des, Edad, Tam_tumor,
+         Ganglio_regional_pos, Recep_estrogeno,
+         Recep_progesterona) |>
+  drop_na() |>
+  mutate(Estado_des = relevel(Estado_des, ref = "Vivo"))
+```
+
+**Interpretación:**
+
+Se seleccionaron cinco variables clínicas para evaluar su asociación con el fallecimiento: edad, tamaño tumoral, ganglios linfáticos positivos y receptores de estrógeno y progesterona. Se conservaron los 755 registros, ya que las variables seleccionadas no presentan datos faltantes. Se estableció la categoría «Vivo» como referencia para el análisis de regresión logística.
+
+### **20.2. Regresión logística univariada**
+
+Se analizará cada variable de manera independiente, obteniendo el Odds Ratio (OR), su intervalo de confianza del 95 % y el valor p.
+
+```{r}
+tabla_univ <- datos_modelo |>
+  tbl_uvregression(
+    y = Estado_des,
+    method = glm,
+    method.args = list(family = binomial),
+    exponentiate = TRUE
+  )
+
+tabla_univ
+```
+
+**Interpretación:**
+
+El tamaño tumoral y el número de ganglios linfáticos positivos presentaron una asociación estadísticamente significativa con el fallecimiento (p menor de 0,001). Por cada ganglio positivo adicional, las odds de fallecimiento aumentaron aproximadamente un 8 %.
+
+Los pacientes con receptores de estrógeno y progesterona positivos presentaron menores odds de fallecimiento en comparación con aquellos con receptores negativos. Por otro lado, la edad no presentó una asociación estadísticamente significativa (p = 0,064).
+
+Estos resultados corresponden al análisis individual de cada variable, sin ajustar por las demás características clínicas.
+
+## **20.3. Regresión logística multivariada**
+
+Se analizarán simultáneamente las cinco variables clínicas seleccionadas para determinar cuáles mantienen su asociación con el fallecimiento, después de ajustar por las demás características de los pacientes.
+
+```{r}
+var_modelo <- glm(
+  Estado_des ~ Edad + Tam_tumor +
+    Ganglio_regional_pos + Recep_estrogeno +
+    Recep_progesterona,
+  data = datos_modelo,
+  family = binomial(link = "logit")
+)
+```
+
+### **Selección de variables mediante Backward**
+
+Este método permite eliminar progresivamente las variables que menos contribuyen al ajuste del modelo, utilizando el criterio AIC.
+
+```{r}
+multi_backward <- var_modelo |>
+  step(direction = "backward", trace = FALSE)
+```
+
+### **Evaluación del modelo seleccionado**
+
+Examinamos las variables seleccionadas y los resultados del modelo de regresión logística.
+
+```{r}
+summary(multi_backward)
+```
+
+**Interpretación:**
+
+Mediante el método Backward se obtuvo un modelo de regresión logística multivariada con un AIC de 636,13, en el cual se conservaron las cinco variables seleccionadas.
+
+La edad, el número de ganglios linfáticos positivos y los receptores de estrógeno y progesterona presentaron una asociación estadísticamente significativa con el fallecimiento. En cambio, el tamaño tumoral no alcanzó significancia estadística (p = 0,064) después del ajuste por las demás variables.
+
+Los receptores hormonales positivos se asociaron con menores odds de fallecimiento, mientras que el aumento de la edad y del número de ganglios positivos se asoció con mayores odds de fallecimiento.
+
+## **20.4. Evaluación de colinealidad**
+
+La evaluación de colinealidad permite identificar si las variables independientes están demasiado relacionadas entre sí, mediante el factor de inflación de la varianza (VIF).
+
+```{r}
+performance::check_collinearity(multi_backward, ci = NULL)
+```
+
+Si aparece un error indicando que falta el paquete `performance`, instala únicamente desde la Console:
+
+```{r}
+install.packages("performance")
+```
+
+## **20.6. Tabla final de regresión logística**
+
+Se integran los resultados del análisis univariado y multivariado para comparar los OR no ajustados y ajustados de las características clínicas estudiadas.
+
+```{r}
+tabla_multi <- multi_backward |>
+  tbl_regression(exponentiate = TRUE)
+
+tabla_final <- tbl_merge(
+  list(tabla_univ, tabla_multi),
+  tab_spanner = c("**Univariado**", "**Multivariado**")
+)
+
+tabla_final
+```
+
+**Interpretación definitiva:**
+
+En el análisis multivariado, la edad y el número de ganglios linfáticos positivos presentaron una asociación estadísticamente significativa con el fallecimiento. Por cada año adicional de edad, las odds de fallecimiento aumentaron aproximadamente un 2 % (OR = 1,02), mientras que por cada ganglio positivo adicional aumentaron un 7 % (OR = 1,07).
+
+Los pacientes con receptores de estrógeno positivos presentaron un 59 % menos de odds de fallecimiento (OR = 0,41), mientras que aquellos con receptores de progesterona positivos presentaron un 62 % menos (OR = 0,38), en comparación con los pacientes con receptores negativos.
+
+El tamaño tumoral no presentó una asociación estadísticamente significativa después del ajuste por las demás variables (p = 0,064).
+
+## **21. Discusión**
+
+En la presente investigación se analizaron 755 pacientes con cáncer de mama, de los cuales el 82,5 % se encontraban vivos y el 17,5 % habían fallecido. Se observó que el estadio tumoral T4 presentó la mayor proporción de fallecidos (44 %), en comparación con el estadio T1 (10,8 %).
+
+En el análisis multivariado, la edad y el número de ganglios linfáticos positivos se asociaron significativamente con el fallecimiento, mientras que los receptores de estrógeno y progesterona positivos se asociaron con menores odds de fallecimiento.
+
+Estos resultados coinciden parcialmente con el estudio de Nguyen y colaboradores (2020), quienes analizaron a 956 pacientes con cáncer de mama e identificaron la importancia pronóstica de la edad, el compromiso ganglionar y el receptor de estrógeno. Sin embargo, los autores utilizaron la regresión de Cox, mientras que nuestra investigación empleó la regresión logística binaria, por lo que los resultados no son directamente comparables.
+
+## **22. Conclusiones**
+
+- Se analizaron las características clínicas y tumorales de 755 pacientes con cáncer de mama.
+
+- El estadio tumoral T4 presentó la mayor proporción de pacientes fallecidos.
+
+- La edad y los ganglios linfáticos positivos se asociaron significativamente con mayores odds de fallecimiento.
+
+- Los receptores de estrógeno y progesterona positivos se asociaron con menores odds de fallecimiento.
+
+- El uso de RStudio permitió desarrollar un análisis estadístico reproducible y relacionar los resultados con la evidencia científica.
+
+  ## **23. Referencias bibliográficas**
+
+  1\. Nguyen D, Yu J, Reinhold WC, Yang SX. Association of independent prognostic factors and treatment modality with survival and recurrence outcomes in breast cancer. JAMA Netw Open. 2020;3(7):e207213. doi:10.1001/jamanetworkopen.2020.7213.
+
+  [https://pubmed.ncbi.nlm.nih.gov/32644137/](https://pubmed.ncbi.nlm.nih.gov/32644137/?utm_source=chatgpt.com)
+
+  2\. Paez KJ. Basic Stat Methods. GitHub.
+
+  [https://github.com/KJPaez1/Basic_Stat_Methods](https://github.com/KJPaez1/Basic_Stat_Methods?utm_source=chatgpt.com)
+
+  3\. Hospital Clínic de Barcelona. ¿Cuáles son los tres tipos principales de cáncer de mama? PortalCLÍNIC. YouTube.
+
+  [https://www.youtube.com/watch?v=fBEGN60zsvQ](https://www.youtube.com/watch?v=fBEGN60zsvQ&utm_source=chatgpt.com)
