@@ -1,34 +1,60 @@
 # Base de datos de cáncer de mama
 
-Esta carpeta contiene los archivos de datos utilizados para la investigación sobre cáncer de mama.
+## Información general
 
-## Tema de investigación
-
-Análisis estadístico de las características clínicas y su relación con el estado vital en pacientes con cáncer de mama.
-
-## Base de datos
+Esta carpeta contiene la base de datos utilizada para el análisis estadístico de las características clínicas y tumorales de pacientes con cáncer de mama.
 
 - Archivo: s05_pac_cancer_mama.csv.
-- Formato: CSV (.csv).
-- Fuente: Material de referencia del curso.
+- Número de pacientes: 755.
+- Número de variables: 19.
+- Fuente: Basic_Stat_Methods de Kevin J. Paez.
 
-## Contenido
+## Diccionario descriptivo de variables
 
-- Base de datos original.
-- Diccionario de variables.
-- Descripción de las variables de estudio.
+| Variable | Descripción |
+|---|---|
+| Edad | Edad del paciente |
+| Raza | Grupo racial registrado |
+| Estado_marital | Estado civil |
+| Estadio_T | Estadio tumoral T |
+| Estadio_N | Estadio ganglionar N |
+| Estadio_6th | Estadio clínico |
+| Diferenciacion | Diferenciación tumoral |
+| Grado | Grado tumoral |
+| Estadio_A | Extensión regional o distante |
+| Tam_tumor | Tamaño tumoral |
+| Recep_estrogeno | Receptor de estrógeno |
+| Recep_progesterona | Receptor de progesterona |
+| Ganglio_regional_examin | Ganglios regionales examinados |
+| Ganglio_regional_pos | Ganglios regionales positivos |
+| Supervivencia_meses | Tiempo de supervivencia registrado |
+| Estado_des | Estado vital: vivo o fallecido |
+| Ki67_express | Expresión de Ki-67 |
+| hemoglobina_g_dL | Concentración de hemoglobina |
+| Albumina_g_dL | Concentración de albúmina |
 
-## Herramientas utilizadas
+## Calidad de los datos
 
-- RStudio.
-- R.
-- Quarto.
-- GitHub.
+Se identificaron 89 valores faltantes en la variable de expresión de Ki-67, correspondientes al 11,8 % de los registros.
 
-## Consideraciones éticas
+Las variables seleccionadas para la regresión logística no presentaron datos faltantes, permitiendo analizar los 755 pacientes.
 
-La información se utilizará con fines académicos, respetando la confidencialidad y la autoría de los datos.
+## Variable dependiente
+
+- Estado vital: vivo o fallecido.
+
+## Variables independientes del modelo
+
+- Edad.
+- Tamaño tumoral.
+- Ganglios linfáticos positivos.
+- Receptor de estrógeno.
+- Receptor de progesterona.
+
+## Fuente de los datos
+
+https://github.com/KJPaez1/Basic_Stat_Methods
 
 ## Estado
 
-Pendiente de incorporación y análisis de la base de datos.
+Base de datos importada, revisada, procesada y analizada mediante RStudio.
