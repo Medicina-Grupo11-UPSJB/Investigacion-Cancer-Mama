@@ -1,17 +1,45 @@
-# Scripts de análisis estadístico
+## Tema de investigación
 
-Esta carpeta servirá para almacenar los códigos utilizados en RStudio y Quarto durante el desarrollo de cada investigación médica.
+Análisis estadístico de las características clínicas y su relación con el estado vital en pacientes con cáncer de mama.
 
-## Contenido
+## Base de datos
 
-- Importación de bases de datos.
-- Organización de las variables.
+- Archivo: s05_pac_cancer_mama.csv.
+- Ubicación: data/s05_pac_cancer_mama.csv.
+
+## Código original de referencia
+
+- Archivo: 05_est_descript_visualización.qmd.
+- Autor original: Kevin J. Paez.
+- Formato: Quarto (.qmd).
+- Fuente: Repositorio Basic_Stat_Methods.
+
+## Procedimientos estadísticos previstos
+
+- Importación de la base de datos.
+- Reconocimiento de las variables.
+- Identificación de valores faltantes.
 - Estadística descriptiva.
-- Tablas de frecuencia.
-- Medidas de tendencia central.
-- Medidas de dispersión.
-- Elaboración de gráficos estadísticos.
+- Elaboración de tablas estadísticas.
+- Visualización de datos.
+- Análisis de la relación entre las variables clínicas y el estado vital.
+- Interpretación de los resultados.
 
-## Indicaciones
+## Herramientas utilizadas
 
-Cada integrante deberá adaptar los scripts trabajados durante el curso a su propia investigación, indicando la fuente de los códigos utilizados.
+- R.
+- RStudio.
+- Posit Cloud.
+- Quarto.
+- GitHub.
+
+## Fuente de referencia
+
+https://github.com/KJPaez1/Basic_Stat_Methods
+
+Se conservará la autoría del código original y se elaborará un documento reproducible adaptado a los objetivos de la investigación.
+
+## Estado
+
+Código de referencia incorporado.
+Análisis estadístico pendiente de ejecución.
