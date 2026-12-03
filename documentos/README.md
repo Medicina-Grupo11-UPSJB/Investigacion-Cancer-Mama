@@ -1,6 +1,6 @@
 # Documentos de investigación sobre cáncer de mama
 
-Esta carpeta contiene los documentos académicos y científicos correspondientes al desarrollo de la investigación sobre cáncer de mama.
+Esta carpeta contiene los documentos académicos y científicos utilizados para el desarrollo de la investigación sobre cáncer de mama.
 
 ## Título de la investigación
 
@@ -9,29 +9,47 @@ Análisis estadístico de las características clínicas y su relación con el e
 ## Base de datos
 
 - Archivo: s05_pac_cancer_mama.csv.
+- Número de pacientes: 755.
+- Número de variables: 19.
 - Ubicación: data/s05_pac_cancer_mama.csv.
 
-## Contenido
+## Documentos de investigación
 
-- Protocolo de investigación.
-- Planteamiento del problema.
-- Justificación.
-- Objetivo general.
-- Objetivos específicos.
-- Marco teórico.
-- Metodología.
-- Artículo científico de referencia de PubMed.
-- Video educativo sobre cáncer de mama.
-- Informe de análisis estadístico.
+- [Protocolo de investigación](protocolo_investigacion.md).
+- [Artículo científico de referencia](articulo_cientifico.md).
+- [Video educativo sobre cáncer de mama](video_educativo.md).
+
+## Evidencia científica
+
+La investigación se fundamenta en el artículo de Nguyen y colaboradores (2020), relacionado con los factores pronósticos, la supervivencia y la recurrencia del cáncer de mama.
+
+Fuente:
+
+https://pubmed.ncbi.nlm.nih.gov/32644137/
+
+## Análisis estadístico realizado
+
+- Identificación y clasificación de variables.
+- Evaluación de valores faltantes.
+- Análisis estadístico descriptivo.
+- Elaboración de tablas y gráficos.
+- Regresión logística univariada.
+- Regresión logística multivariada.
+- Selección del modelo mediante Backward.
 - Interpretación de los resultados.
-- Discusión.
-- Conclusiones.
-- Referencias bibliográficas.
-- Informe final de investigación.
+- Discusión y conclusiones.
+
+## Informe final de investigación
+
+El documento reproducible contiene la introducción, evidencia científica, planteamiento del problema, justificación, objetivos, metodología, análisis estadístico, discusión, conclusiones y referencias bibliográficas.
+
+- [Documento Quarto](../scripts/LRPD03_analisis_cancer_mama.qmd).
+- [Informe HTML](../scripts/LRPD03_analisis_cancer_mama.html).
 
 ## Herramientas utilizadas
 
 - GitHub.
+- R.
 - RStudio.
 - Quarto.
 - Microsoft Word.
@@ -39,14 +57,18 @@ Análisis estadístico de las características clínicas y su relación con el e
 
 ## Consideraciones académicas
 
-Se utilizará información científica confiable, respetando la autoría de los documentos y registrando las referencias bibliográficas consultadas.
+Se respetó la autoría de las fuentes científicas y se documentaron los procedimientos estadísticos para facilitar la reproducibilidad de la investigación.
 
 ## Estado de la investigación
 
-- Base de datos: incorporada.
+- Base de datos: incorporada y analizada.
 - Código original de referencia: incorporado.
-- Artículo científico: pendiente de trasladar.
-- Video educativo: pendiente de trasladar.
-- Protocolo de investigación: pendiente.
-- Análisis estadístico: pendiente.
-- Informe final: pendiente.
+- Artículo científico: incorporado.
+- Video educativo: incorporado.
+- Protocolo de investigación: incorporado.
+- Análisis estadístico: realizado.
+- Informe final: generado en Quarto y HTML.
+
+Universidad Privada San Juan Bautista.
+
+Medicina Humana - Grupo 11 - 2026-II.
